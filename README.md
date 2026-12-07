@@ -1,7 +1,7 @@
 This patch makes it so that in dark mode, highlighted text is black with the color of the highlight as the background.
 AI disclosure: I made this with Claude.
 
-<img width="1000" height="1333" alt="IMG_5703 copy" src="https://github.com/user-attachments/assets/18dff9ea-616b-42a8-bac9-23b3a9969b0e" />
+<img width="500" height="566" alt="IMG_5703 copy" src="https://github.com/user-attachments/assets/fc93a6c0-809c-4b81-b870-59474699edbb" />
 
 The original KOreader highlight inverted the highlight color:
 
