@@ -1,13 +1,4 @@
--- KOReader user patch: in night mode, show highlights as yellow background with BLACK text.
---
--- How it works: in night mode the page is drawn normally (black text on white) and the whole
--- screen is inverted afterwards. So for the *displayed* result to be a yellow background with
--- black text, the buffer needs a blue background (inverted yellow) with WHITE text.
--- The default "lighten" highlight multiplies the page by the color, which can darken but never
--- turn black text white, so here we remap each pixel in the highlight rect ourselves:
---   page background (white) -> inverted highlight color
---   page text (black)       -> white
---   anti-aliased grays      -> blended between the two
+-- KOReader user patch: in night mode, show highlights as BLACK text with the highlight color as the background.
 
 local Blitbuffer = require("ffi/blitbuffer")
 local ReaderView = require("apps/reader/modules/readerview")
@@ -37,8 +28,6 @@ ReaderView.drawHighlightRect = function(self, bb, _x, _y, rect, drawer, color, d
             end
         end
 
-        -- Let the original function run with an unknown drawer name so it paints nothing
-        -- itself but can still draw the note mark.
         return ReaderView_drawHighlightRect(self, bb, _x, _y, rect, "none", color, draw_note_mark)
     end
 
